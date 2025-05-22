@@ -1,20 +1,21 @@
 import express from 'express';
-import { ConexioBaseDatos } from './src/Config/BaseDatos.js';
-
+import sequelize, { ConexioBaseDatos } from './src/Config/BaseDatos.js';
 
 const app = express();
 const PORT = 3000;
 
-ConexioBaseDatos();
+ConexioBaseDatos()
+  .then(() => sequelize.sync({ alter: true }))
+  .then(() => {
+    console.log('Tablas sincronizadas');
+    app.listen(PORT, () => {
+      console.log(`Servidor corriendo en el puerto: ${PORT}`);
+    });
+  })
+  .catch(error => {
+    console.error('Error arrancando la aplicación:', error);
+  });
 
-app.get('/',(req,res)=>{
-    res.send("Bienvenido al servidor")
-});
-
-
-app.listen(PORT,()=>{
-
-    console.log(`servidor corriendo en el puerto:${PORT}`);
-
-
+app.get('/', (req, res) => {
+  res.send("Bienvenido al servidor");
 });
