@@ -8,10 +8,10 @@ import sequelize from '../Config/BaseDatos.js';
     autoIncrement: true
   },
   tipo: {
-    type: DataTypes.STRING(10),
+    type: DataTypes.STRING(20),
     allowNull: true,
     validate: {
-      isIn: [['arrendatario', 'propietario', 'admin']]
+      isIn: [['propietario','inquilino']]
     }
   },
   nombre: {
@@ -33,6 +33,10 @@ import sequelize from '../Config/BaseDatos.js';
   telefono: {
     type: DataTypes.STRING(20),
     allowNull: true
+  },
+    password: {  
+    type: DataTypes.STRING,
+    allowNull: false
   },
   verificado: {
     type: DataTypes.BOOLEAN,
