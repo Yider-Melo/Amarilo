@@ -10,20 +10,64 @@ const NavbarContainer = styled.div`
   border-bottom: 1px solid #eee;
 `;
 
+const MenuButton = styled.button`
+  background: #dc3;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px 10px;
+  
+  &:hover {
+    background-color: #f5f5f5;
+    border-radius: 4px;
+  }
+`;
+
+const UserSection = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 15px;
+`;
+
+const WelcomeText = styled.span`
+  color: #333;
+  font-weight: 500;
+`;
+
+const LogoutButton = styled.button`
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  
+  &:hover {
+    background: #c82333;
+  }
+`;
+
 const Navbar = ({ toggleSidebar }) => {
   const { user, logout } = useAuth();
 
+  const handleLogout = () => {
+    logout();
+  };
+
   return (
     <NavbarContainer>
-      <button onClick={toggleSidebar}>☰</button>
-      <div>
-        {user && (
+      <MenuButton onClick={toggleSidebar}>☰</MenuButton>
+      
+      <UserSection>
+        {user ? (
           <>
-            <span>Bienvenido, {user.nombre}</span>
-            <button onClick={logout}>Cerrar sesión</button>
+            <WelcomeText>Bienvenido, {user.nombre || user.email}</WelcomeText>
+            <LogoutButton onClick={handleLogout}>Cerrar sesión</LogoutButton>
           </>
+        ) : (
+          <WelcomeText>Bienvenido, invitado</WelcomeText>
         )}
-      </div>
+      </UserSection>
     </NavbarContainer>
   );
 };

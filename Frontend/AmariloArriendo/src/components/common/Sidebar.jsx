@@ -20,6 +20,7 @@ const SidebarLink = styled(NavLink)`
   color: white;
   text-decoration: none;
   transition: background 0.3s;
+  white-space: nowrap;
 
   &:hover {
     background: #555;
@@ -30,15 +31,38 @@ const SidebarLink = styled(NavLink)`
   }
 `;
 
-const Sidebar = ({ isOpen, toggleSidebar }) => {
+const UserInfo = styled.div`
+  padding: 15px;
+  border-top: 1px solid #555;
+  margin-top: 10px;
+  color: #ccc;
+  font-size: 14px;
+`;
+
+const Sidebar = ({ isOpen, toggleSidebar, user }) => {
   return (
     <SidebarContainer isOpen={isOpen}>
-      <SidebarLink to="/" onClick={toggleSidebar}>Inicio</SidebarLink>
-      <SidebarLink to="/Register" onClick={toggleSidebar}>Registrarse</SidebarLink>
+      {/* Opciones que siempre se muestran */}
+      <SidebarLink to="/" onClick={toggleSidebar}>Home</SidebarLink>
       <SidebarLink to="/propiedades" onClick={toggleSidebar}>Propiedades</SidebarLink>
-      <SidebarLink to="/contratos" onClick={toggleSidebar}>Contratos</SidebarLink>
-      <SidebarLink to="/solicitudes" onClick={toggleSidebar}>Solicitudes</SidebarLink>
-      <SidebarLink to="/documentos" onClick={toggleSidebar}>Documentos</SidebarLink>
+
+      {/* Opciones solo para usuarios NO logueados */}
+      {!user && (
+        <>
+          <SidebarLink to="/login" onClick={toggleSidebar}>Iniciar Sesión</SidebarLink>
+          <SidebarLink to="/register" onClick={toggleSidebar}>Registrarse</SidebarLink>
+        </>
+      )}
+
+      {/* Opciones solo para usuarios logueados */}
+      {user && (
+        <>
+          <SidebarLink to="/contratos" onClick={toggleSidebar}>Contratos</SidebarLink>
+          <SidebarLink to="/solicitudes" onClick={toggleSidebar}>Solicitudes</SidebarLink>
+          <SidebarLink to="/documentos" onClick={toggleSidebar}>Documentos</SidebarLink>
+
+        </>
+      )}
     </SidebarContainer>
   );
 };

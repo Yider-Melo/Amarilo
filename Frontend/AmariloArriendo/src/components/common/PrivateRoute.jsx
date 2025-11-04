@@ -1,3 +1,4 @@
+// components/common/PrivateRoute.jsx
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContex';
 
@@ -7,6 +8,7 @@ const PrivateRoute = () => {
   if (loading) {
     return <div>Cargando...</div>;
   }
+
 
   return user ? <Outlet /> : <Navigate to="/login" />;
 };

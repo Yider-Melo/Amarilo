@@ -3,7 +3,7 @@ import { AuthProvider } from "../context/AuthContex";
 import Layout from "../components/common/Layout";
 import Home from "../pages/Home";
 import Login from "../pages/auth/Login";
-import Register from "../pages/Auth/Register";
+import Register from "../pages/auth/Register";
 import Propiedades from "../pages/propiedades/Propiedades";
 import PropiedadDetail from "../pages/propiedades/PropiedadDetail";
 import Contratos from "../pages/contratos/Contratos";
