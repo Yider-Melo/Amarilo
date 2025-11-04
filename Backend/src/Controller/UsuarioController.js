@@ -1,5 +1,85 @@
+import jwt from 'jsonwebtoken';
 import { Usuario } from '../Models/usuario.js';
 
+export const loginUsuario = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    console.log('Intento de login para:', email);
+
+    // Validar campos requeridos
+    if (!email || !password) {
+      return res.status(400).json({
+        error: 'Email y contraseña son requeridos',
+        camposFaltantes: {
+          email: !email,
+          password: !password,
+        },
+      });
+    }
+
+    // Buscar usuario por email
+    const usuario = await Usuario.findOne({ where: { email } });
+
+    if (!usuario) {
+      console.log('Usuario no encontrado:', email);
+      return res.status(401).json({
+        error: 'Credenciales inválidas',
+        detalles: 'El email no está registrado',
+      });
+    }
+
+    // Verificar contraseña (actualmente sin hash)
+    const passwordValida = password === usuario.password;
+
+    if (!passwordValida) {
+      console.log('Contraseña incorrecta para:', email);
+      return res.status(401).json({
+        error: 'Credenciales inválidas',
+        detalles: 'La contraseña es incorrecta',
+      });
+    }
+
+    console.log('Login exitoso para:', email);
+
+    // Crear token JWT con información básica del usuario
+    const token = jwt.sign(
+      {
+        id: usuario.usuario_id,
+        email: usuario.email,
+        tipo: usuario.tipo,
+      },
+      process.env.JWT_SECRET || 'clave_secreta_temporal',
+      { expiresIn: '2h' } // tiempo de expiración
+    );
+
+    // Construir respuesta sin exponer el password
+    const usuarioResponse = {
+      usuario_id: usuario.usuario_id,
+      nombre: usuario.nombre,
+      email: usuario.email,
+      tipo: usuario.tipo,
+      verificado: usuario.verificado,
+    };
+
+    // Enviar token + usuario
+    res.json({
+      message: 'Login exitoso',
+      token,           // 👈 agregado
+      user: usuarioResponse, // 👈 renombrado para coincidir con tu frontend
+    });
+
+  } catch (error) {
+    console.error('Error en login:', error);
+    res.status(500).json({
+      error: 'Error interno del servidor',
+      detalles: error.message,
+    });
+  }
+};
+
+
+// FUNCIONES EXISTENTES
 export const crearUsuario = async (req, res) => {
   try {
     // Validación manual de campos requeridos
@@ -152,7 +232,7 @@ export const eliminarUsuario = async (req, res) => {
     throw new Error('Usuario no encontrado');
   } catch (error) {
     console.error(`Error al eliminar usuario ${req.params.id}:`, error);
-    res.status(400).json({ 
+    res.status(500).json({ 
       error: 'Error al eliminar el usuario',
       detalles: error.message 
     });
